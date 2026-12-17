@@ -192,7 +192,7 @@ object PrismGraphRenderer {
 
                 GraphType.SCATTER_ERROR -> {
                     val midY = mapY(centerVal)
-                    val meanPaint = Paint(strokePaint).apply { strokeWidth = 3.5f * scale; color = Color.parseColor("#111827") }
+                    val meanPaint = Paint(strokePaint).apply { strokeWidth = 3.5f * scale; this.color = Color.parseColor("#111827") }
                     canvas.drawLine(cx - barWidth * 0.42f, midY, cx + barWidth * 0.42f, midY, meanPaint)
                     drawErrorBar(canvas, cx, mapY(errLow), mapY(errHigh), barWidth * 0.30f, strokePaint)
                 }
@@ -247,7 +247,7 @@ object PrismGraphRenderer {
             canvas.drawText(truncateLabel(cols[i].name, 16), cx, plot.bottom + 26f * scale, tickPaint)
             val nPaint = Paint(tickPaint).apply {
                 textSize = 11f * scale
-                color = Color.parseColor("#6B7280")
+                this.color = Color.parseColor("#6B7280")
             }
             canvas.drawText("n=${d.n}", cx, plot.bottom + 44f * scale, nPaint)
         }
